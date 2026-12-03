@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_enterprise_client_approval_tree" model="ir.ui.view">
+        <field name="name">enterprise.client.approval.tree</field>
+        <field name="model">enterprise.client.approval</field>
+        <field name="arch" type="xml">
+            <tree string="Approval Requests" decoration-success="state == 'approved'" decoration-danger="state == 'rejected'" decoration-info="state == 'submitted'">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="document_type"/>
+                <field name="submission_date"/>
+                <field name="amount"/>
+                <field name="state" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_enterprise_client_approval_form" model="ir.ui.view">
+        <field name="name">enterprise.client.approval.form</field>
+        <field name="model">enterprise.client.approval</field>
+        <field name="arch" type="xml">
+            <form string="Client Approval Request">
+                <header>
+                    <button name="action_submit" string="Submit for Approval" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_approve" string="Approve" type="object" class="oe_highlight" invisible="state != 'submitted'"/>
+                    <button name="action_reject" string="Reject" type="object" invisible="state != 'submitted'"/>
+                    <button name="action_reset_draft" string="Reset to Draft" type="object" invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="e.g., REQ-2026-001"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="document_type"/>
+                        </group>
+                        <group>
+                            <field name="submission_date"/>
+                            <field name="amount"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Operational Notes">
+                            <field name="notes" placeholder="Enter verification details or compliance remarks..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_enterprise_client_approval" model="ir.actions.act_window">
+        <field name="name">Client Approvals</field>
+        <field name="res_model">enterprise.client.approval</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_enterprise_approval_root" name="Client Approvals" sequence="10"/>
+    <menuitem id="menu_enterprise_approval_sub" name="Approval Requests" parent="menu_enterprise_approval_root" action="action_enterprise_client_approval" sequence="10"/>
+</odoo>
