@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Report Action (Adds "Approval Certificate" to the Print menu) -->
+    <record id="action_report_client_approval" model="ir.actions.report">
+        <field name="name">Approval Certificate</field>
+        <field name="model">enterprise.client.approval</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">enterprise_client_approval.report_client_approval_document</field>
+        <field name="report_file">enterprise_client_approval.report_client_approval_document</field>
+        <field name="print_report_name">'Approval_Certificate_%s' % (object.name.replace('/', '_'))</field>
+        <field name="binding_model_id" ref="model_enterprise_client_approval"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- QWeb PDF Template -->
+    <template id="report_client_approval_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="oe_structure"/>
+                        <div class="row mb-4">
+                            <div class="col-12 text-center">
+                                <h2>CLIENT &amp; DOCUMENT APPROVAL CERTIFICATE</h2>
+                                <h4 class="text-muted"><span t-field="doc.name"/></h4>
+                            </div>
+                        </div>
+
+                        <table class="table table-bordered mb-4">
+                            <tbody>
+                                <tr>
+                                    <th style="width: 30%; background-color: #f8f9fa;">Client Name</th>
+                                    <td><span t-field="doc.partner_id.name"/></td>
+                                </tr>
+                                <tr>
+                                    <th style="background-color: #f8f9fa;">Document Type</th>
+                                    <td><span t-field="doc.document_type"/></td>
+                                </tr>
+                                <tr>
+                                    <th style="background-color: #f8f9fa;">Submission Date</th>
+                                    <td><span t-field="doc.submission_date"/></td>
+                                </tr>
+                                <tr>
+                                    <th style="background-color: #f8f9fa;">Approval Status</th>
+                                    <td>
+                                        <strong class="text-uppercase"><span t-field="doc.state"/></strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h5 class="mb-2">Authorized Financial Breakdown (UAE VAT 5%)</h5>
+                        <table class="table table-sm table-bordered mb-4">
+                            <thead style="background-color: #f8f9fa;">
+                                <tr>
+                                    <th>Description</th>
+                                    <th class="text-end">Amount (AED)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Authorized Untaxed Amount</td>
+                                    <td class="text-end"><span t-field="doc.amount_untaxed"/></td>
+                                </tr>
+                                <tr>
+                                    <td>UAE Value Added Tax (5%)</td>
+                                    <td class="text-end"><span t-field="doc.vat_amount"/></td>
+                                </tr>
+                                <tr class="fw-bold">
+                                    <td>Total Approved Limit</td>
+                                    <td class="text-end"><span t-field="doc.amount_total"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div t-if="doc.notes" class="mb-5">
+                            <h5>Authorization Notes &amp; Terms</h5>
+                            <p class="border p-3 bg-light"><span t-field="doc.notes"/></p>
+                        </div>
+
+                        <div class="row mt-5 pt-4">
+                            <div class="col-6">
+                                <p class="mb-5">Prepared By: ___________________________</p>
+                                <small class="text-muted">Operations / Sales Representative</small>
+                            </div>
+                            <div class="col-6 text-end">
+                                <p class="mb-5">Approved By: ___________________________</p>
+                                <small class="text-muted">Authorized Approval Manager</small>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

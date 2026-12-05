@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Module Category in User Settings -->
+    <record id="module_category_enterprise_approval" model="ir.module.category">
+        <field name="name">Client Approvals</field>
+        <field name="description">Manage access levels for client and document approvals.</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <!-- Group 1: Approval User (Can create and submit requests) -->
+    <record id="group_approval_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="category_id" ref="module_category_enterprise_approval"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Group 2: Approval Manager (Inherits User + Can Approve/Reject/Delete) -->
+    <record id="group_approval_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="category_id" ref="module_category_enterprise_approval"/>
+        <field name="implied_ids" eval="[(4, ref('group_approval_user'))]"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+</odoo>
