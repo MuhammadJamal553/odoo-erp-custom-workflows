@@ -10,10 +10,10 @@ A custom Odoo 17 application built from scratch to manage client onboarding, doc
 ### Day 2 Upgrades: Automated Sequence, 5% UAE VAT & Sales Order Gate (`Day2images/`)
 
 #### Automated Sequence (`APR/2026/0001`) & 5% UAE VAT Computation
-![Automated Sequence and 5% UAE VAT Form](Day2images/04-vat-computed-sequence-form.png)
+![Automated Sequence and 5% UAE VAT Form](Day2-images/04-vat-computed-sequence-form.png)
 
 #### Sales Order Confirmation Gate (`> 25,000.00 AED` Validation)
-![Sales Order Confirmation Validation Gate](Day2images/05-sale-order-approval-gate.png)
+![Sales Order Confirmation Validation Gate](Day2-images/05-sale-order-approval-gate.png)
 
 > 📄 **Sample Generated QWeb PDF:** [View Client & Document Approval Certificate (`APR/2026/0001`)](Day2images/Approval_Certificate_APR_2026_0001.pdf)
 
