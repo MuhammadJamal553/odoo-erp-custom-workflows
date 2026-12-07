@@ -176,9 +176,9 @@ This stage is included as part of the ongoing development journey, keeping the i
 
 **Day 3 Resources**
 
-- ![Customer Smart Button](./Day3-images/06-customer-smart-button.jpg)
-- ![Scheduled Action Cron](./Day3-images/07-scheduled-action-cron.jpg)
-- ![Auto Expired Approval](./Day3-images/08-auto-expired-approval.jpg)
+- ![Customer Smart Button](./Day3-Images/06-customer-smart-button.jpg)
+- ![Scheduled Action Cron](./Day3-Images/07-scheduled-action-cron.jpg)
+- ![Auto Expired Approval](./Day3-Images/08-auto-expired-approval.jpg)
 - [View the complete project repository](https://github.com/MuhammadJamal553/odoo-erp-custom-workflows)
 
 *The detailed Day 3 functionality and individual screenshot descriptions should be added here once the corresponding implementation details and filenames are verified.*
